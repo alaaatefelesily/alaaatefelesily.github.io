@@ -92,3 +92,39 @@ a.tag:hover svg{transform:rotate(-8deg)}
   .card-icon::before,.platform-icon::before{animation:none!important}
   *{transition:none!important}
 }
+
+/* 7. social accounts: the live site's own set, in the same place, as B squircles */
+.socials-label{font:600 11px/1 var(--mono)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:12px}
+.socials ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.social.icon-only{width:44px;height:44px;padding:0!important;border-radius:var(--r-tile)!important;display:grid!important;place-items:center;background:var(--glass-2)!important;border:1px solid var(--line)!important;color:var(--muted)!important;position:relative;overflow:hidden;transition:transform .3s var(--ease),color .3s ease,border-color .3s ease!important}
+.social.icon-only .ic{display:grid;place-items:center}
+.social.icon-only .ic svg{width:19px;height:19px;fill:currentColor;transition:transform .4s var(--ease)}
+.social.icon-only::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 115%,var(--accent),transparent 72%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.social.icon-only:hover{color:var(--accent)!important;border-color:var(--accent)!important;transform:translateY(-3px)}
+.social.icon-only:hover .ic svg{transform:scale(1.08)}
+.social.icon-only:hover::after{opacity:.12}
+.social.icon-only:active{transform:translateY(0) scale(.95)}
+.social.icon-only:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.platform-icon{width:44px;height:44px;border-radius:var(--r-tile)!important;background:var(--glass-2)!important;border:1px solid var(--line)!important;transition:transform .3s var(--ease),border-color .3s!important}
+a:hover>.platform-icon{border-color:var(--accent)!important;transform:translateY(-3px)}
+
+/* 8. audit fixes: highlight tokens, field boundaries, Arabic type ---------- */
+:root{--hl:#4E7A00;--hlbg:rgba(78,122,0,.18);--field-line:#9A9A94}
+[data-theme=dark]{--hl:#C6F24E;--hlbg:rgba(198,242,78,.22);--field-line:rgba(255,255,255,.42)}
+.hl,.gradient-text{color:var(--hl)!important}
+.hl::after{background:var(--hlbg)!important}
+.dot{background:var(--hlbg)!important}
+.field input,.field textarea,.field select,.search{border-color:var(--field-line)!important}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+/* Arabic: mono labels and letter-spacing break the script, so they go */
+[dir=rtl] .socials-label,[dir=rtl] .footer-col h4,[dir=rtl] .eyebrow,[dir=rtl] .tag,
+[dir=rtl] .facts small,[dir=rtl] .field label,[dir=rtl] .filter-btn,[dir=rtl] .platform-handle,
+[dir=rtl] .footer-bottom,[dir=rtl] .cue,[dir=rtl] .year{font-family:var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+[dir=rtl] .footer-col a:hover{transform:translateX(-3px)}
+[dir=rtl] .card:hover{transform:translateY(-5px)}
+[dir=rtl] .btn:hover{transform:translateY(-2px)}
+
+/* 9. keyboard: the theme switch had no visible focus ring on any page */
+[data-theme-toggle]:focus-visible,
+[data-theme-toggle] *:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important;border-radius:999px}
+.skip-link:focus-visible{outline:2px solid var(--accent)!important;outline-offset:4px!important}
