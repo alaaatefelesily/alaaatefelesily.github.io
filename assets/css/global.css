@@ -859,3 +859,9 @@ html.tt::view-transition-old(root),html.tt::view-transition-new(root){animation:
 
 /* brand name must always read dev.alaa, also inside right-to-left pages */
 .logo{direction:ltr;unicode-bidi:isolate}
+
+/* a11y: form control boundaries must reach 3:1 against their background (WCAG 1.4.11).
+   The hairline --line token sits near 1.2:1, which is fine for decoration but not for
+   the edge of an input, so the controls get their own stronger edge. */
+.field input,.field textarea,.field select,.search{border-color:rgba(0,0,0,.45)}
+[data-theme=dark] .field input,[data-theme=dark] .field textarea,[data-theme=dark] .field select,[data-theme=dark] .search{border-color:rgba(255,255,255,.4)}
