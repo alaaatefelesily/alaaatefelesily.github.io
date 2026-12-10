@@ -12,7 +12,7 @@ let seen=false;try{seen=!!sessionStorage.getItem('ld');}catch(e){}
 if(heroH1&&!seen&&!reduce){
   const L=document.createElement('div');L.className='loader';L.setAttribute('aria-hidden','true');
   const ch=(t,o)=>[...t].map((c,i)=>`<span style="--ci:${i+o}">${c}</span>`).join('');
-  L.innerHTML='<b><em>'+ch('dev',0)+'</em><u>'+ch('.alaa',3)+'</u></b><small>Software Engineer</small><i></i>';
+  L.innerHTML='<b><em>'+ch('dev',0)+'</em><u>'+ch('.alaa',3)+'</u></b><small>Computer Science student</small><i></i>';
   document.body.appendChild(L);
   try{sessionStorage.setItem('ld','1');}catch(e){}
   setTimeout(()=>{L.classList.add('out');setTimeout(ready,220);setTimeout(()=>L.remove(),1200);},1000);
@@ -79,7 +79,7 @@ if(fine&&!reduce){
 const fb=$('.site-footer .footer-bottom');
 if(fb&&!$('.wordmark')){
   const wm=document.createElement('div');wm.className='wordmark';wm.setAttribute('role','img');wm.setAttribute('aria-label','dev.alaa');
-  const items=['dev.alaa','Software Engineer','UI/UX','Web','AI','Problem solving'];
+  const items=['dev.alaa','Computer Science student','UI/UX','HTML · CSS · JS','Canva','Problem solving'];
   const track=[...items,...items].map(t=>`<span>${t}</span><span>✦</span>`).join('');
   wm.innerHTML='<span class="wm-in" aria-hidden="true">'+[...'dev.alaa'].map((c,i)=>`<span class="wl" style="--k:${i}"><span data-c="${c}">${c}</span></span>`).join('')+'</span><div class="wm-marq" aria-hidden="true"><div>'+track+track+'</div></div>';
   fb.parentElement.insertBefore(wm,fb);

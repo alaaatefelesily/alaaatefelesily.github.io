@@ -1,6 +1,6 @@
 # Alaa Atef Elesily (dev.alaa)
 
-> Portfolio of Alaa Atef Elesily, a Software Engineering student at Nahda University, Beni Suef, Egypt. Web development, UI/UX, C++, Python, JavaScript.
+> Portfolio of Alaa Atef Elesily, a Computer Science student at Nahda University, Beni Suef, Egypt. Web development, UI/UX, C++, Python, JavaScript.
 
 ## Pages
 - [Home (English)](https://alaaatefelesily.github.io/)
