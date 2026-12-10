@@ -177,10 +177,11 @@
 
             const title = card.querySelector('h3')?.textContent || tool;
             const iconEl = card.querySelector('.card-icon i');
-            const iconName = iconEl ? iconEl.getAttribute('data-lucide') || 'circle' : 'circle';
+            const toolIcons = { calculator: 'calculator', translator: 'languages', timer: 'timer', color: 'pipette', tasbeeh: 'circle-dot' };
+            const iconName = toolIcons[tool] || (iconEl ? iconEl.getAttribute('data-lucide') : null) || 'circle';
 
             const quickCard = document.createElement('button');
-            quickCard.className = 'card tool-card reveal';
+            quickCard.className = 'card tool-card reveal visible';
             quickCard.setAttribute('data-tool', tool);
             quickCard.innerHTML = `
                 <div class="card-icon"><i data-lucide="${iconName}"></i></div>

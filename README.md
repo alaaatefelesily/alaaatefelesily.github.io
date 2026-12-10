@@ -73,3 +73,12 @@ Page URLs did not change, so nothing indexed by Google breaks.
 - `sitemap.xml`: every page, hreflang alternates and every image on the site (`image:image`). `robots.txt`, `llms.txt`, richer `site.webmanifest`.
 - Footer on every page links to all pages and tools (internal linking).
 - After deploy: submit `https://alaaatefelesily.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools, then request indexing for the new `tools/*.html` pages.
+
+## v12 changes — audit fixes (Dec 2026)
+- Footer on `links.html`, `tools.html` and every `tools/*.html`: "Home" was an empty `href=""`, and "About Me"/"Contact" pointed at `#about`/`#contact`, which do not exist on those pages. They now point at `/` (or `../index.html`) and at `/index.html#about` / `/index.html#contact`.
+- `tools.html` + tool pages: the "Frequently Used Tools" cards were built by JavaScript after the scroll-reveal observer had already run, so they stayed at `opacity:0` and the section looked empty on a first visit. The cards now render visible, and each one keeps its real icon.
+- Home page (EN + AR): `og:image` / `twitter:image` pointed at `hero.webp` while declaring `image/jpeg` 960x1280. Both now use `assets/img/og.jpg` (1200x630, `image/jpeg`), the same share card the other pages already use.
+- Contact form: the button opens the visitor's mail app. Under it there is now a plain line with the email address for anyone whose browser has no mail app set up.
+- Projects (EN + AR): each card now links to the real thing it describes (site source, GitHub repos, blog, tools).
+- `sitemap.xml`: `lastmod` bumped for every page.
+- Deleted the stale duplicate copies at the repo root (`global.css`, `global.js`, `fx.js`, `site.js`, `tools.js`, `links.js`, `lenis.min.js`, `img/`, `fonts/`, `og.jpg`, `profile*.jpg/webp`). Two of them had already drifted from the live files in `assets/`. `blog-*` files stay at the root because the Blogger blog hotlinks them.
