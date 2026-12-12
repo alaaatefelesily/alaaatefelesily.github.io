@@ -15,8 +15,8 @@
     
     <image:image>
       <image:loc>https://alaaatefelesily.github.io/assets/img/hero.webp</image:loc>
-      <image:title>Alaa Atef Elesily, Software Engineering student</image:title>
-      <image:caption>Alaa Atef Elesily, Software Engineering student</image:caption>
+      <image:title>Alaa Atef Elesily, Computer Science student</image:title>
+      <image:caption>Alaa Atef Elesily, Computer Science student</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://alaaatefelesily.github.io/assets/img/desk.webp</image:loc>
@@ -44,7 +44,7 @@
       <image:caption>Alaa in front of a hieroglyph wall</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -116,7 +116,7 @@
       <image:caption>علاء أمام جدار هيروغليفي</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>بطاقة مشاركة علاء عاطف العسيلي</image:title>
       <image:caption>بطاقة مشاركة علاء عاطف العسيلي</image:caption>
     </image:image>
@@ -154,7 +154,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -166,7 +166,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -178,7 +178,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -190,7 +190,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -202,7 +202,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -214,7 +214,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
@@ -226,7 +226,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://alaaatefelesily.github.io/assets/img/og.jpg</image:loc>
+      <image:loc>https://alaaatefelesily.github.io/assets/img/og-v2.jpg</image:loc>
       <image:title>Alaa Atef Elesily share card</image:title>
       <image:caption>Alaa Atef Elesily share card</image:caption>
     </image:image>
