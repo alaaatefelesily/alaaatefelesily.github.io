@@ -516,6 +516,9 @@ function initializeCalculator() {
 
         if (!sourceText || !translateBtn) return;
 
+        // آخر لغة تم اكتشافها من النص (تُستخدم عند تبديل اللغات مع Detect Language)
+        let lastDetected = '';
+
         // حروف
         sourceText.addEventListener('input', () => {
             if (charCount) charCount.textContent = sourceText.value.length;
@@ -535,7 +538,7 @@ function initializeCalculator() {
         // تبديل اللغات
         if (swapBtn) {
             swapBtn.addEventListener('click', () => {
-                const temp = sourceLang.value;
+                const temp = sourceLang.value === 'auto' ? (lastDetected || 'en') : sourceLang.value;
                 sourceLang.value = targetLang.value;
                 targetLang.value = temp;
             });
@@ -568,6 +571,27 @@ function initializeCalculator() {
             });
         }
 
+        // يختار أفضل ترجمة صالحة من رد MyMemory ويتجاهل نتائج القاموس وأخطاء الخدمة
+        function pickTranslation(data, text, from, to, detected) {
+            const sameLang = (detected || from) === to;
+            const usable = (value) => {
+                if (typeof value !== 'string') return false;
+                const v = value.trim();
+                if (!v) return false;
+                if (/^\[[^\]]*\]$/.test(v)) return false;
+                if (/MYMEMORY WARNING|INVALID LANGUAGE PAIR|QUERY LENGTH LIMIT|NO QUERY SPECIFIED|PLEASE SELECT TWO DISTINCT LANGUAGES/i.test(v)) return false;
+                if (!sameLang && v.toLowerCase() === text.toLowerCase()) return false;
+                return true;
+            };
+            const candidates = [];
+            if (data.responseData && data.responseData.translatedText) candidates.push(data.responseData.translatedText);
+            (Array.isArray(data.matches) ? data.matches : []).forEach((m) => {
+                if (m && typeof m.translation === 'string') candidates.push(m.translation);
+            });
+            const found = candidates.find(usable);
+            return found ? found.trim() : '';
+        }
+
         async function performTranslation() {
             const text = sourceText.value.trim();
             if (!text) {
@@ -579,20 +603,33 @@ function initializeCalculator() {
             translateBtn.disabled = true;
 
             try {
-                const from = sourceLang.value === 'auto' ? '' : sourceLang.value;
+                const auto = sourceLang.value === 'auto';
+                const from = auto ? 'autodetect' : sourceLang.value;
                 const to = targetLang.value;
                 const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
                 const response = await fetch(url);
                 const data = await response.json();
 
-                if (data.responseStatus === 200 && data.responseData) {
-                    if (translatedText) translatedText.textContent = data.responseData.translatedText;
-                    if (targetCharCount) targetCharCount.textContent = data.responseData.translatedText?.length || 0;
+                const detected = (data.responseData && data.responseData.detectedLanguage) || (auto ? '' : from);
+                const translated = Number(data.responseStatus) === 200 ? pickTranslation(data, text, from, to, detected) : '';
+
+                const sameLang = /PLEASE SELECT TWO DISTINCT LANGUAGES/i.test(String(data.responseDetails || '')) ||
+                    (!!detected && detected.toLowerCase() === to.toLowerCase());
+
+                if (translated) {
+                    if (translatedText) translatedText.textContent = translated;
+                    if (targetCharCount) targetCharCount.textContent = translated.length;
                     if (info) {
-                        const detected = data.responseData.detected?.lang || from || 'unknown';
-                        info.textContent = `Translated from ${detected} to ${to}`;
+                        info.textContent = `Translated from ${detected || 'auto'} to ${to}`;
                     }
+                    if (detected) lastDetected = detected;
                     showToast('Translation completed!');
+                } else if (sameLang) {
+                    const langName = targetLang.options[targetLang.selectedIndex]?.text || to;
+                    if (translatedText) translatedText.textContent = text;
+                    if (targetCharCount) targetCharCount.textContent = text.length;
+                    if (info) info.textContent = `Already ${langName}, nothing to translate`;
+                    showToast('Nothing to translate');
                 } else {
                     if (translatedText) translatedText.textContent = 'Translation failed. Please try again.';
                 }
