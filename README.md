@@ -14,7 +14,7 @@
 │  ├─ css/               global.css (whole site) · links.css (links page only)
 │  ├─ js/                global.js · fx.js · site.js · tools.js · links.js · lenis.min.js · lucide.min.js
 │  ├─ fonts/             self-hosted .woff2 fonts
-│  └─ img/               photos, og.jpg (share card), icon-192/512, profile-hero.*
+│  └─ img/               photos, og-v2.jpg (share card), icon-192/512, profile-hero.*
 ├─ robots.txt · sitemap.xml · llms.txt · site.webmanifest · favicon.ico   (must stay in the root)
 └─ blog-*.png / blog-*.jpg   images used by the Blogger blog (kept in the root so the blog's URLs keep working)
 ```
@@ -82,3 +82,7 @@ Page URLs did not change, so nothing indexed by Google breaks.
 - Projects (EN + AR): each card now links to the real thing it describes (site source, GitHub repos, blog, tools).
 - `sitemap.xml`: `lastmod` bumped for every page.
 - Deleted the stale duplicate copies at the repo root (`global.css`, `global.js`, `fx.js`, `site.js`, `tools.js`, `links.js`, `lenis.min.js`, `img/`, `fonts/`, `og.jpg`, `profile*.jpg/webp`). Two of them had already drifted from the live files in `assets/`. `blog-*` files stay at the root because the Blogger blog hotlinks them.
+
+## v13 changes — share card + translator (Dec 2026)
+- Share card redrawn: `assets/img/og-v2.jpg` says "Computer Science Student" instead of "Software Engineering Student". Same photo, colours, font and layout; the filename is new so social scrapers and browsers do not keep serving the cached old image. Every `og:image` / `twitter:image` / JSON-LD / sitemap reference now points at it, and `sitemap.xml` image title + caption for the portrait read "Computer Science Student".
+- Translator (`assets/js/tools.js`): "Detect Language" sent an empty source language to MyMemory, which rejects it (`INVALID LANGUAGE PAIR`), so Auto always failed. Auto now sends `autodetect` and the result line reports the language MyMemory detected. The same call also dropped single-word glossary noise: for `Hello → Arabic` MyMemory's top match was the placeholder `[ترجمة المصطلح: Hello]`, which was shown as a successful translation; the code now skips bracket/error/echo entries and uses the next real translation. Swapping languages while "Detect Language" is selected no longer puts an empty value in the target select, and translating into the same language says so instead of failing. `translator.html` loads `tools.js?v=2` so the fix is not hidden by the cached script.
